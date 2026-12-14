@@ -16,7 +16,9 @@ export const CHAPTERS: ChapterMeta[] = [
     titleZh: '緒論：物質、能量與測量',
     titleEn: 'Introduction: Matter, Energy, and Measurement',
     description: '從物質的分類、物理與化學變化、動能與位能，到 SI 單位、有效數字與因次分析，建立化學實驗與定量思維的起點。',
-    status: 'coming-soon'
+    status: 'available',
+    estimatedMinutes: 40,
+    interactiveCount: 7
   },
   {
     number: 2,
