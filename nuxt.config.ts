@@ -1,0 +1,58 @@
+// https://nuxt.com/docs/api/configuration/nuxt-config
+export default defineNuxtConfig({
+  compatibilityDate: '2025-01-01',
+  devtools: { enabled: true },
+  $development: {
+    experimental: {
+      // Avoid the #app-manifest pre-transform error during Vite dev startup.
+      // Keep the production manifest enabled for prerendered pages.
+      appManifest: false
+    }
+  },
+  modules: ['@nuxt/ui'],
+  css: ['~/assets/css/main.css'],
+  colorMode: {
+    preference: 'system',
+    fallback: 'light'
+  },
+  icon: {
+    clientBundle: {
+      scan: true
+    }
+  },
+  app: {
+    head: {
+      title: '互動式普通化學 | Interactive General Chemistry',
+      htmlAttrs: {
+        lang: 'zh-Hant'
+      },
+      meta: [
+        { charset: 'utf-8' },
+        { name: 'viewport', content: 'width=device-width, initial-scale=1' },
+        {
+          name: 'description',
+          content: '參考《Chemistry: The Central Science》打造的互動式普通化學教學平台，透過動態分子模擬、實驗室圖表與即時計算深入理解核心化學原理。'
+        }
+      ]
+    }
+  },
+  nitro: {
+    prerender: {
+      routes: ['/']
+    },
+    rollupConfig: {
+      plugins: [
+        {
+          name: 'fix-nitro-windows-import-meta-url',
+          generateBundle(_options: unknown, bundle: Record<string, { type: string; code?: string }>) {
+            for (const chunk of Object.values(bundle)) {
+              if (chunk.type === 'chunk' && typeof chunk.code === 'string' && chunk.code.includes('url:"file:///_entry.js"')) {
+                chunk.code = chunk.code.replaceAll('url:"file:///_entry.js"', 'url:import.meta.url')
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+})

@@ -1,0 +1,90 @@
+@import "tailwindcss";
+@import "@nuxt/ui";
+
+:root {
+  --chem-svg-axis: #334155;
+  --chem-svg-grid: #e7e5e4;
+  --chem-svg-grid-slate: #e2e8f0;
+  --chem-svg-text: #334155;
+  --chem-svg-muted: #57534e;
+  --chem-svg-muted-slate: #64748b;
+  --chem-svg-point-stroke: #ffffff;
+  --chem-svg-surface: #ffffff;
+  --chem-svg-surface-alt: #f8fafc;
+  --chem-svg-area-teal: #ccfbf1;
+  --chem-svg-area-amber: #fef3c7;
+  --chem-svg-area-emerald: #d1fae5;
+  --chem-svg-area-rose: #ffe4e6;
+  --chem-svg-area-indigo: #e0e7ff;
+  --chem-svg-teal-text: #0f766e;
+  --chem-svg-emerald-text: #047857;
+  --chem-svg-rose-text: #be123c;
+  --chem-svg-amber-text: #b45309;
+  --chem-svg-sky-text: #0369a1;
+  --chem-svg-indigo-text: #3730a3;
+}
+
+.dark {
+  --chem-svg-axis: #94a3b8;
+  --chem-svg-grid: #292524;
+  --chem-svg-grid-slate: #334155;
+  --chem-svg-text: #e7e5e4;
+  --chem-svg-muted: #a8a29e;
+  --chem-svg-muted-slate: #94a3b8;
+  --chem-svg-point-stroke: #1c1917;
+  --chem-svg-surface: #1c1917;
+  --chem-svg-surface-alt: #292524;
+  --chem-svg-area-teal: #134e4a;
+  --chem-svg-area-amber: #78350f;
+  --chem-svg-area-emerald: #064e3b;
+  --chem-svg-area-rose: #881337;
+  --chem-svg-area-indigo: #312e81;
+  --chem-svg-teal-text: #2dd4bf;
+  --chem-svg-emerald-text: #34d399;
+  --chem-svg-rose-text: #fb7185;
+  --chem-svg-amber-text: #fbbf24;
+  --chem-svg-sky-text: #38bdf8;
+  --chem-svg-indigo-text: #a5b4fc;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: 'Inter', 'Noto Sans TC', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  }
+
+  body {
+    @apply bg-stone-50 text-slate-900 dark:bg-stone-950 dark:text-stone-100 antialiased;
+    overflow-x: clip;
+  }
+
+  /* Ensure anchor jumps clear sticky header + mobile chapter bar */
+  section[id] {
+    scroll-margin-top: 7.5rem;
+  }
+
+  @media (min-width: 1024px) {
+    section[id] {
+      scroll-margin-top: 6rem;
+    }
+  }
+}
+
+/* Custom range slider styling */
+input[type='range'].chem-slider,
+input[type='range'].chem-slider-amber,
+input[type='range'].chem-slider-emerald {
+  touch-action: pan-y;
+}
+
+input[type='range'].chem-slider {
+  @apply h-2.5 sm:h-2 w-full cursor-pointer appearance-none rounded-lg bg-slate-200 dark:bg-stone-700 accent-teal-600 dark:accent-teal-400;
+}
+
+input[type='range'].chem-slider-amber {
+  @apply h-2.5 sm:h-2 w-full cursor-pointer appearance-none rounded-lg bg-amber-100 dark:bg-amber-950/60 accent-amber-600 dark:accent-amber-400;
+}
+
+input[type='range'].chem-slider-emerald {
+  @apply h-2.5 sm:h-2 w-full cursor-pointer appearance-none rounded-lg bg-emerald-100 dark:bg-emerald-950/60 accent-emerald-600 dark:accent-emerald-400;
+}
