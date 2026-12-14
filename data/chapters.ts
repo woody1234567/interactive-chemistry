@@ -26,7 +26,9 @@ export const CHAPTERS: ChapterMeta[] = [
     titleZh: '原子、分子與離子',
     titleEn: 'Atoms, Molecules, and Ions',
     description: '探索道耳頓原子說、原子結構發現史、同位素與平均原子量計算、週期表結構以及無機與簡單有機化合物的命名規則。',
-    status: 'coming-soon'
+    status: 'available',
+    estimatedMinutes: 55,
+    interactiveCount: 9
   },
   {
     number: 3,
