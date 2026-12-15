@@ -36,7 +36,9 @@ export const CHAPTERS: ChapterMeta[] = [
     titleZh: '化學反應與化學計量',
     titleEn: 'Chemical Reactions and Stoichiometry',
     description: '透過平衡化學方程式、亞佛加厥數與莫耳質量換算、實驗式與分子式推導、限量試劑與產率計算，掌握化學定量核心。',
-    status: 'coming-soon'
+    status: 'available',
+    estimatedMinutes: 50,
+    interactiveCount: 8
   },
   {
     number: 4,

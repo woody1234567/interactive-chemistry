@@ -38,7 +38,7 @@ export default defineNuxtConfig({
   },
   nitro: {
     prerender: {
-      routes: ['/', '/chapters/1', '/chapters/2']
+      routes: ['/', '/chapters/1', '/chapters/2', '/chapters/3']
     },
     rollupConfig: {
       plugins: [
