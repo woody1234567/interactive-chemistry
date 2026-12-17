@@ -46,7 +46,9 @@ export const CHAPTERS: ChapterMeta[] = [
     titleZh: '水溶液中的反應',
     titleEn: 'Reactions in Aqueous Solution',
     description: '解析強弱電解質、沉澱反應與溶解度規則、酸鹼中和、氧化還原與活性序列，以及莫耳濃度、稀釋與滴定分析。',
-    status: 'coming-soon'
+    status: 'available',
+    estimatedMinutes: 60,
+    interactiveCount: 9
   },
   {
     number: 5,
