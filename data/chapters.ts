@@ -55,8 +55,10 @@ export const CHAPTERS: ChapterMeta[] = [
     part: 'Part I: 巨觀化學與計量基礎 (Foundations & Stoichiometry)',
     titleZh: '熱化學',
     titleEn: 'Thermochemistry',
-    description: '結合熱力學第一定律、焓變與吸放熱反應、咖啡杯與彈卡計量熱實驗、黑斯定律、標準生成焓與鍵能估算。',
-    status: 'coming-soon'
+    description: '結合熱力學第一定律、焓變與吸放熱反應、咖啡杯與彈卡計量熱實驗、黑斯定律、標準生成焓、鍵能估算與食物燃料熱值。',
+    status: 'available',
+    estimatedMinutes: 60,
+    interactiveCount: 9
   },
   {
     number: 6,
@@ -64,7 +66,9 @@ export const CHAPTERS: ChapterMeta[] = [
     titleZh: '原子的電子結構',
     titleEn: 'Electronic Structure of Atoms',
     description: '從光的波動性、量子化光子、波耳模型與德布羅意物質波，進入量子數、軌域形狀、包立不相容原理與電子組態。',
-    status: 'coming-soon'
+    status: 'available',
+    estimatedMinutes: 60,
+    interactiveCount: 9
   },
   {
     number: 7,
@@ -72,15 +76,19 @@ export const CHAPTERS: ChapterMeta[] = [
     titleZh: '元素的週期性質',
     titleEn: 'Periodic Properties of the Elements',
     description: '透過有效核電荷（Zeff）、原子與離子半徑、游離能、電子親和力與金屬/非金屬/類金屬趨勢，解讀週期表的規律密碼。',
-    status: 'coming-soon'
+    status: 'available',
+    estimatedMinutes: 60,
+    interactiveCount: 9
   },
   {
     number: 8,
     part: 'Part II: 原子結構與化學鍵結 (Atomic Structure & Bonding)',
     titleZh: '化學鍵結的基本概念',
     titleEn: 'Basic Concepts of Chemical Bonding',
-    description: '練習路易斯符號與八隅體規則、離子鍵晶格能、共價鍵與電負度極性、形式電荷、共振結構及八隅體例外。',
-    status: 'coming-soon'
+    description: '從三大化學鍵與路易斯點符號出發，探索離子鍵晶格能與波恩–哈伯循環、共價鍵極性與偶極矩、形式電荷、共振結構、八隅體例外與鍵能反應焓估算。',
+    status: 'available',
+    estimatedMinutes: 60,
+    interactiveCount: 9
   },
   {
     number: 9,
@@ -88,7 +96,9 @@ export const CHAPTERS: ChapterMeta[] = [
     titleZh: '分子幾何與鍵結理論',
     titleEn: 'Molecular Geometry and Bonding Theories',
     description: '運用 VSEPR 模型預測 3D 分子形狀與極性，並透過混成軌域（sp, sp2, sp3）、σ/π 鍵與分子軌域（MO）理論解釋成鍵。',
-    status: 'coming-soon'
+    status: 'available',
+    estimatedMinutes: 60,
+    interactiveCount: 8
   },
   {
     number: 10,
@@ -96,7 +106,9 @@ export const CHAPTERS: ChapterMeta[] = [
     titleZh: '氣體',
     titleEn: 'Gases',
     description: '操作波以耳、查理與亞佛加厥定律、理想氣體方程式、道耳頓分壓定律、氣體動力論速率分布與凡得瓦真實氣體修正。',
-    status: 'coming-soon'
+    status: 'available',
+    estimatedMinutes: 60,
+    interactiveCount: 9
   },
   {
     number: 11,
