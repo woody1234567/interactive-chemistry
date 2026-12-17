@@ -7,7 +7,7 @@ import OxidationNumbersRedoxLab from '~/components/chapters/ch04/OxidationNumber
 import ActivitySeriesDisplacementLab from '~/components/chapters/ch04/ActivitySeriesDisplacementLab.vue'
 import MolarityDilutionLab from '~/components/chapters/ch04/MolarityDilutionLab.vue'
 import TitrationStoichiometryLab from '~/components/chapters/ch04/TitrationStoichiometryLab.vue'
-import Chapter4Assessment from '~/components/chapters/ch04/Chapter4Assessment.vue'
+import { CH04_ASSESSMENT } from '~/data/assessments/ch04'
 
 useHead({
   title: 'Chapter 4：水溶液中的反應 | 互動式普通化學'
@@ -44,6 +44,12 @@ const sections = [
     <ActivitySeriesDisplacementLab @complete="markSectionComplete('sec-activity-series')" />
     <MolarityDilutionLab @complete="markSectionComplete('sec-molarity-dilution')" />
     <TitrationStoichiometryLab @complete="markSectionComplete('sec-titration')" />
-    <Chapter4Assessment @complete="markSectionComplete('sec-assessment')" />
+    <ChapterAssessment
+      :chapter-key="CH04_ASSESSMENT.chapterKey"
+      :flashcards="CH04_ASSESSMENT.flashcards"
+      :quiz-questions="CH04_ASSESSMENT.quizQuestions"
+      :problems="CH04_ASSESSMENT.problems"
+      @complete="markSectionComplete('sec-assessment')"
+    />
   </ChapterPageShell>
 </template>

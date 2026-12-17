@@ -6,7 +6,7 @@ import Ch01MicroscopicPerspective from '~/components/chapters/ch01/Ch01Microscop
 import Ch01PropertiesSeparation from '~/components/chapters/ch01/Ch01PropertiesSeparation.vue'
 import Ch01UncertaintySigFigs from '~/components/chapters/ch01/Ch01UncertaintySigFigs.vue'
 import Ch01UnitsDensity from '~/components/chapters/ch01/Ch01UnitsDensity.vue'
-import Chapter1Assessment from '~/components/chapters/ch01/Chapter1Assessment.vue'
+import { CH01_ASSESSMENT } from '~/data/assessments/ch01'
 
 useHead({
   title: 'Chapter 1：緒論：物質、能量與測量 | 互動式普通化學'
@@ -41,6 +41,12 @@ const sections = [
     <Ch01UnitsDensity @complete="markSectionComplete('sec-units-density')" />
     <Ch01UncertaintySigFigs @complete="markSectionComplete('sec-uncertainty')" />
     <Ch01DimensionalAnalysis @complete="markSectionComplete('sec-dimensional')" />
-    <Chapter1Assessment @complete="markSectionComplete('sec-assessment')" />
+    <ChapterAssessment
+      :chapter-key="CH01_ASSESSMENT.chapterKey"
+      :flashcards="CH01_ASSESSMENT.flashcards"
+      :quiz-questions="CH01_ASSESSMENT.quizQuestions"
+      :problems="CH01_ASSESSMENT.problems"
+      @complete="markSectionComplete('sec-assessment')"
+    />
   </ChapterPageShell>
 </template>

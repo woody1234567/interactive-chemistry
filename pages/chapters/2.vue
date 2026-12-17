@@ -8,7 +8,7 @@ import Ch02MoleculesLab from '~/components/chapters/ch02/Ch02MoleculesLab.vue'
 import Ch02NomenclatureLab from '~/components/chapters/ch02/Ch02NomenclatureLab.vue'
 import Ch02OrganicIntroLab from '~/components/chapters/ch02/Ch02OrganicIntroLab.vue'
 import Ch02PeriodicTableLab from '~/components/chapters/ch02/Ch02PeriodicTableLab.vue'
-import Chapter2Assessment from '~/components/chapters/ch02/Chapter2Assessment.vue'
+import { CH02_ASSESSMENT } from '~/data/assessments/ch02'
 
 useHead({
   title: 'Chapter 2：原子、分子與離子 | 互動式普通化學'
@@ -47,6 +47,12 @@ const sections = [
     <Ch02IonsLab @complete="markSectionComplete('sec-ions')" />
     <Ch02NomenclatureLab @complete="markSectionComplete('sec-nomenclature')" />
     <Ch02OrganicIntroLab @complete="markSectionComplete('sec-organic')" />
-    <Chapter2Assessment @complete="markSectionComplete('sec-assessment')" />
+    <ChapterAssessment
+      :chapter-key="CH02_ASSESSMENT.chapterKey"
+      :flashcards="CH02_ASSESSMENT.flashcards"
+      :quiz-questions="CH02_ASSESSMENT.quizQuestions"
+      :problems="CH02_ASSESSMENT.problems"
+      @complete="markSectionComplete('sec-assessment')"
+    />
   </ChapterPageShell>
 </template>

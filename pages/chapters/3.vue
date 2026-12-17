@@ -6,7 +6,7 @@ import MoleAvogadroBridgeLab from '~/components/chapters/ch03/MoleAvogadroBridge
 import EmpiricalMolecularFormulaLab from '~/components/chapters/ch03/EmpiricalMolecularFormulaLab.vue'
 import ReactionStoichiometryLab from '~/components/chapters/ch03/ReactionStoichiometryLab.vue'
 import LimitingReactantYieldLab from '~/components/chapters/ch03/LimitingReactantYieldLab.vue'
-import Chapter3Assessment from '~/components/chapters/ch03/Chapter3Assessment.vue'
+import { CH03_ASSESSMENT } from '~/data/assessments/ch03'
 
 useHead({
   title: 'Chapter 3：化學反應與化學計量 | 互動式普通化學'
@@ -41,6 +41,12 @@ const sections = [
     <EmpiricalMolecularFormulaLab @complete="markSectionComplete('sec-empirical-molecular')" />
     <ReactionStoichiometryLab @complete="markSectionComplete('sec-stoichiometry')" />
     <LimitingReactantYieldLab @complete="markSectionComplete('sec-limiting-reactant')" />
-    <Chapter3Assessment @complete="markSectionComplete('sec-assessment')" />
+    <ChapterAssessment
+      :chapter-key="CH03_ASSESSMENT.chapterKey"
+      :flashcards="CH03_ASSESSMENT.flashcards"
+      :quiz-questions="CH03_ASSESSMENT.quizQuestions"
+      :problems="CH03_ASSESSMENT.problems"
+      @complete="markSectionComplete('sec-assessment')"
+    />
   </ChapterPageShell>
 </template>

@@ -1,6 +1,6 @@
 # Chapter Architecture & Conventions Reference
 
-Use **`components/ChapterPageShell.vue`** for every chapter page.
+Use **`components/ChapterPageShell.vue`** and **`components/ChapterAssessment.vue`** for every chapter page.
 
 ## Directory & Naming Conventions
 
@@ -11,21 +11,28 @@ utils/
   └── ch<NN>Chem.ts                   # Pure TypeScript chemistry models, constants & formatters
 tests/
   └── ch<NN>Chem.test.ts              # Vitest tests verifying formulas, stoichiometry & edge cases
+data/
+  ├── chapters.ts                     # Chapter registry
+  └── assessments/
+      ├── types.ts                    # Shared ChapterAssessmentData TypeScript interfaces
+      └── ch<NN>.ts                   # Chapter flashcards, multiple-choice quiz & worked problems
 components/
   ├── ChapterPageShell.vue            # Shared Nuxt UI chapter shell (banner, progress, sticky desktop sidebar, sticky mobile bar + USlideover)
+  ├── ChapterAssessment.vue           # Shared flashcards, quick-check quiz & expandable problem accordion
   └── chapters/
       └── ch<NN>/
           ├── <Topic1>.vue            # Intro / phenomenon hook section
           ├── <Topic2>.vue            # Core interactive diagram / lab
-          ├── ...
-          └── Chapter<N>Assessment.vue # Flashcards + Quick Check MC + Problems
+          └── ...
 pages/
   └── chapters/
-      └── <N>.vue                     # Uses <ChapterPageShell> + section components
+      └── <N>.vue                     # Uses <ChapterPageShell>, section components & <ChapterAssessment>
 ```
 
 ### Canonical Reference Files
 - Shared chapter shell: `components/ChapterPageShell.vue`
+- Shared assessment module: `components/ChapterAssessment.vue`
+- Assessment data types & examples: `data/assessments/types.ts` & `data/assessments/ch01.ts`
 - Theme tokens: `app.config.ts` & `assets/css/main.css`
 - Progress composable: `composables/useLearningProgress.ts`
 - Chapter registry: `data/chapters.ts`
@@ -39,7 +46,7 @@ Every `pages/chapters/<N>.vue` should use `<ChapterPageShell>` instead of duplic
 ```vue
 <script setup lang="ts">
 import Topic1Lab from '~/components/chapters/ch01/Topic1Lab.vue'
-import Chapter1Assessment from '~/components/chapters/ch01/Chapter1Assessment.vue'
+import { CH01_ASSESSMENT } from '~/data/assessments/ch01'
 
 useHead({
   title: 'Chapter 1：物質、能量與測量 | 互動式普通化學'
@@ -62,10 +69,28 @@ const sections = [
     :sections="sections"
   >
     <Topic1Lab @complete="markSectionComplete('sec-topic1')" />
-    <Chapter1Assessment @complete="markSectionComplete('sec-assessment')" />
+    <ChapterAssessment
+      :chapter-key="CH01_ASSESSMENT.chapterKey"
+      :flashcards="CH01_ASSESSMENT.flashcards"
+      :quiz-questions="CH01_ASSESSMENT.quizQuestions"
+      :problems="CH01_ASSESSMENT.problems"
+      @complete="markSectionComplete('sec-assessment')"
+    />
   </ChapterPageShell>
 </template>
 ```
+
+---
+
+## Shared Chapter Assessment (`<ChapterAssessment>`)
+
+Every chapter's end-of-chapter review uses `components/ChapterAssessment.vue` with a typed data file at `data/assessments/ch<NN>.ts` implementing `ChapterAssessmentData` from `data/assessments/types.ts`:
+
+- `flashcards`: `AssessmentFlashcard[]` (`id`, `termZh`, `termEn`, `definition`, `example`)
+- `quizQuestions`: `AssessmentQuizQuestion[]` (`id`, `question`, `options`, `correctId`, `explanation`)
+- `problems`: `AssessmentProblem[]` (`id`, `label`, `question`, `solution: string[]`)
+- Optional props on `<ChapterAssessment>`: `section-id` (default `'sec-assessment'`), `eyebrow`, and `title`.
+- Do **not** create per-chapter `Chapter<N>Assessment.vue` components; keep all assessment UI/progress logic centralized in `components/ChapterAssessment.vue`.
 
 ---
 
@@ -75,7 +100,7 @@ Every chapter uses `composables/useLearningProgress.ts` with its zero-padded cha
 
 - Each section component emits `defineEmits<{ (e: 'complete'): void }>()` when the learner interacts with sliders/cards/quizzes.
 - The chapter page binds `@complete="markSectionComplete('sec-<id>')"`.
-- The assessment component calls `saveQuizAnswer(qId, optionId, nextCorrect)` to persist quiz answers in `localStorage`.
+- The shared `<ChapterAssessment>` component calls `saveQuizAnswer(qId, optionId, nextCorrect)` internally via `useLearningProgress(props.chapterKey)` to persist quiz answers in `localStorage`.
 - **Do not write directly to `window.localStorage` in components** — keep all persistence inside `useLearningProgress` so a future Nitro `/api/progress` backend can swap in cleanly.
 
 ---

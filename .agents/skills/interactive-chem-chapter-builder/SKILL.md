@@ -20,7 +20,7 @@ End-to-end workflow for transforming any chapter PDF in `Textbook By chapters/` 
 > **Self-Contained Beginner-First Principle (Zero-Textbook-Prerequisite & No Textbook References in UI)**:
 > Always design every chapter for a **complete beginner who has NEVER heard of or read the textbook**. The site is a standalone interactive general chemistry course, NOT a companion workbook. Every section and interactive lab must introduce its own background story, everyday phenomenon, real-world dilemma, and core definitions directly on the page before asking the learner to manipulate sliders, molecular models, charts, or quizzes. **Do NOT expose textbook section codes (`1.2`, `3.5`), figure/table numbers (`Figure 1.4`, `Table 1.2`), page numbers, or textbook/author citations (`Brown`, `LeMay`, `Chemistry: The Central Science`) in the rendered UI**—present everything naturally as self-contained chemistry topics.
 
-See [Chapter Architecture & Conventions](./references/chapter-architecture.md) for exact file paths, narrative callout patterns, Nuxt UI component mapping, semantic color tokens, `<ChapterPageShell>` usage, `useLearningProgress` integration, and canonical reference patterns.
+See [Chapter Architecture & Conventions](./references/chapter-architecture.md) for exact file paths, narrative callout patterns, Nuxt UI component mapping, semantic color tokens, `<ChapterPageShell>` and `<ChapterAssessment>` usage, `useLearningProgress` integration, and canonical reference patterns.
 
 ## Dependencies
 
@@ -34,7 +34,7 @@ When the user asks, for example: *"幫我把 Chapter 1 轉成互動式教學"* o
 
 1. Read `Textbook By chapters/chapter <N>.pdf`.
 2. Present the structured interactive design proposal and **wait for user confirmation**.
-3. Implement chemistry math/logic + Vitest tests, Nuxt UI + SVG interactive components, chapter page using `<ChapterPageShell>`, and route registration.
+3. Implement chemistry math/logic + Vitest tests, Nuxt UI + SVG interactive components, typed assessment data (`data/assessments/ch<NN>.ts`), chapter page using `<ChapterPageShell>` + `<ChapterAssessment>`, and route registration.
 4. Verify with `pnpm test`, `pnpm typecheck`, and `pnpm generate`.
 
 ## Workflow
@@ -62,7 +62,7 @@ Present a concise, structured proposal in Traditional Chinese covering:
   - **Stoichiometry & Calculations**: step-by-step dimensional analysis builders, significant-figure checkers, limiting-reactant particle-box visualizers (Before/After reaction), ICE-table equilibrium calculators.
   - **Molecular / Structural / Descriptive Chemistry**: interactive SVG molecular/atomic/orbital/crystal models, VSEPR geometry & polarity explorers, Lewis structure / formal charge steppers, periodic trend heatmaps, classification/reaction-type sorting challenges.
 - For **section & interactive component count**, decompose **flexibly based on the chapter's actual conceptual density**—do NOT default to a fixed count of 6. Each distinct chemical mechanism, law, or major application should get its own focused, digestible section when combining them would overcrowd a single component (short chapters might naturally have 4–5 sections; dense chapters might have 7–11+). Only group closely related mini-concepts when they genuinely belong in one learning flow.
-- List the planned utility module (`utils/ch<NN>Chem.ts`), unit test file (`tests/ch<NN>Chem.test.ts`), and components (`components/chapters/ch<NN>/*.vue`), along with the rationale for how many sections were chosen.
+- List the planned utility module (`utils/ch<NN>Chem.ts`), unit test file (`tests/ch<NN>Chem.test.ts`), assessment data module (`data/assessments/ch<NN>.ts`), and interactive components (`components/chapters/ch<NN>/*.vue`), along with the rationale for how many sections were chosen.
 
 Wait for explicit user approval or adjustments before proceeding to Step 3.
 
@@ -98,10 +98,10 @@ Follow [references/chapter-architecture.md](./references/chapter-architecture.md
   - Preserve `hover:`/`focus:` prefixes on dark variants (e.g., `hover:bg-stone-100 dark:hover:bg-stone-800`).
   - In `<svg>` diagrams, use the global CSS variables defined in `assets/css/main.css` (`var(--chem-svg-axis)`, `var(--chem-svg-grid)`, `var(--chem-svg-grid-slate)`, `var(--chem-svg-muted)`, `var(--chem-svg-point-stroke)`, `var(--chem-svg-area-teal)`, etc.) instead of hardcoded light-only hex colors, and pair `fill-slate-*` classes with `dark:fill-stone-*`.
 - **Components**: Place section components under `components/chapters/ch<NN>/`, each emitting `@complete` when the learner interacts with it.
-- **Assessment Module**: Always include:
-  1. **Key Concepts Flashcards** (click-to-flip cards with clear beginner-friendly definitions and everyday chemical examples — do not show textbook page numbers).
-  2. **Quick Check Multiple Choice** (self-contained review questions with instant feedback, plain-language explanations, and `saveQuizAnswer` persistence — never reference "the textbook" or "Figure X").
-  3. **Problems and Applications** (selected representative calculation & experimental-design problems with all necessary constants/data stated inline and step-by-step expandable solutions, e.g. using `<UAccordion>`).
+- **Assessment Module (Shared `<ChapterAssessment>` + Typed Data)**: Always author a typed data module at `data/assessments/ch<NN>.ts` conforming to `ChapterAssessmentData` (`data/assessments/types.ts`) and render it with the shared `<ChapterAssessment>` component (do **NOT** create a per-chapter `Chapter<N>Assessment.vue` component):
+  1. **Key Concepts Flashcards** (`flashcards`): click-to-flip cards (`id`, `termZh`, `termEn`, `definition`, `example`) with clear beginner-friendly definitions and everyday chemical examples — do not show textbook page numbers.
+  2. **Quick Check Multiple Choice** (`quizQuestions`): self-contained review questions (`id`, `question`, `options`, `correctId`, `explanation`) with instant feedback, plain-language explanations, and automatic `saveQuizAnswer` persistence inside `<ChapterAssessment>` — never reference "the textbook" or "Figure X".
+  3. **Problems and Applications** (`problems`): selected representative calculation & experimental-design problems (`id`, `label`, `question`, `solution: string[]`) with all necessary constants/data stated inline and step-by-step expandable solutions.
 - **Chapter Page**: Create `pages/chapters/<N>.vue` wrapped in the shared `<ChapterPageShell>` component (which automatically provides the banner, `UProgress` bar, desktop sticky sidebar, sticky mobile/tablet chapter bar + `USlideover` drawer, reset `UToast`, and `useLearningProgress('ch<NN>')`).
 
 ### 5. Register Chapter & Prerender Route
@@ -130,7 +130,7 @@ pnpm generate
 
 1. **Skipping the Step 2 confirmation gate**: Always pause after analyzing the PDF so the user can steer which interactive labs are built.
 2. **Using `npm` or `npx` instead of `pnpm`**: Always use `pnpm` for all commands in this repository.
-3. **Duplicating chapter page chrome instead of using `<ChapterPageShell>`**: Always wrap `pages/chapters/<N>.vue` in `<ChapterPageShell>` so desktop/mobile navigation, progress bars, and toast notifications stay uniform across all chapters.
+3. **Duplicating chapter chrome or assessment UI instead of using shared components**: Always wrap `pages/chapters/<N>.vue` in `<ChapterPageShell>` and render chapter review/quiz/problems via `<ChapterAssessment>` backed by `data/assessments/ch<NN>.ts` (never create a new `Chapter<N>Assessment.vue`).
 4. **Forgetting `nuxt.config.ts` prerender routes or `data/chapters.ts`**: Leaving either out means the home page still shows the chapter as locked or static SSG misses the new route.
 5. **Hardcoding numbers in Vue templates instead of tested utilities**: Always keep chemistry formulas and numerical examples in `utils/ch<NN>Chem.ts` with Vitest coverage so SVG diagrams and summary tables never drift out of sync.
 6. **Using Nuxt UI v4-only components on Nuxt 3**: This repo runs `@nuxt/ui@^3` on Nuxt 3 (Tailwind CSS v4). Stick to standard Nuxt UI v3 components (`UButton`, `UBadge`, `UCard`, `USlider`, `UTabs`, `UAccordion`, `UAlert`, `UTooltip`, `UModal`, `USlideover`, `UDropdownMenu`, `UProgress`, `UIcon`, `UInput`, `USelect`, `UTable`).
