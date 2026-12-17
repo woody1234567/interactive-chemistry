@@ -115,8 +115,10 @@ export const CHAPTERS: ChapterMeta[] = [
     part: 'Part III: 物質的狀態與溶液 (States of Matter & Solutions)',
     titleZh: '液體與分子間作用力',
     titleEn: 'Liquids and Intermolecular Forces',
-    description: '比較分散力、偶極–偶極力、氫鍵與離子–偶極力，並探討黏度、表面張力、加熱曲線、蒸氣壓與相圖（H2O 與 CO2）。',
-    status: 'coming-soon'
+    description: '比較分散力、偶極–偶極力、氫鍵與離子–偶極力，並探討黏度、表面張力、毛細現象、加熱曲線、蒸氣壓、相圖（H₂O、CO₂ 與 CH₄）與液晶原理。',
+    status: 'available',
+    estimatedMinutes: 60,
+    interactiveCount: 8
   },
   {
     number: 12,
@@ -131,8 +133,10 @@ export const CHAPTERS: ChapterMeta[] = [
     part: 'Part III: 物質的狀態與溶液 (States of Matter & Solutions)',
     titleZh: '溶液的性質',
     titleEn: 'Properties of Solutions',
-    description: '理解溶解熱力學、亨利定律與溶解度曲線、多種濃度換算，以及蒸氣壓下降、沸點上升、凝固點下降與滲透壓等依數性質。',
-    status: 'coming-soon'
+    description: '理解溶解熱力學、亨利定律與溶解度曲線、多種濃度換算，以及蒸氣壓下降、沸點上升、凝固點下降與滲透壓等依數性質與膠體世界。',
+    status: 'available',
+    estimatedMinutes: 65,
+    interactiveCount: 9
   },
   {
     number: 14,
