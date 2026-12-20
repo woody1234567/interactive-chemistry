@@ -126,7 +126,9 @@ export const CHAPTERS: ChapterMeta[] = [
     titleZh: '固體與現代材料',
     titleEn: 'Solids and Modern Materials',
     description: '探索晶胞與晶格堆積、金屬能帶與半導體摻雜（p/n 型）、離子晶體、共價網狀固體、高分子聚合物與奈米材料。',
-    status: 'coming-soon'
+    status: 'available',
+    estimatedMinutes: 60,
+    interactiveCount: 9
   },
   {
     number: 13,
