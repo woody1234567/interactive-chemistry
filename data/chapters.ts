@@ -155,8 +155,10 @@ export const CHAPTERS: ChapterMeta[] = [
     part: 'Part IV: 反應動力學、平衡與熱力學 (Kinetics, Equilibrium & Thermodynamics)',
     titleZh: '化學平衡',
     titleEn: 'Chemical Equilibrium',
-    description: '動態模擬 Kc 與 Kp 平衡常數、反應商 Q 與進行方向預測、ICE 表平衡濃度計算，以及勒沙特列原理對濃度、壓力與溫度的響應。',
-    status: 'coming-soon'
+    description: '動態模擬 Kc 與 Kp 平衡常數、K 的數量級與方程式變換、異相平衡、反應商 Q 與進行方向預測、ICE 表二次求解、勒沙特列原理與哈伯法／汽車觸媒工程權衡。',
+    status: 'available',
+    estimatedMinutes: 65,
+    interactiveCount: 9
   },
   {
     number: 16,
