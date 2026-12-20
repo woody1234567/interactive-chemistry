@@ -165,16 +165,20 @@ export const CHAPTERS: ChapterMeta[] = [
     part: 'Part IV: 反應動力學、平衡與熱力學 (Kinetics, Equilibrium & Thermodynamics)',
     titleZh: '酸鹼平衡',
     titleEn: 'Acid–Base Equilibria',
-    description: '深入布忍斯特–羅瑞共軛酸鹼對、水的自解離與 pH/pOH 尺度、強弱酸鹼 Ka/Kb 與解離百分率、多元酸、鹽類水解與路易斯酸鹼。',
-    status: 'coming-soon'
+    description: '深入布忍斯特–羅瑞共軛酸鹼對、水的自解離與 pH/pOH 尺度、強弱酸鹼 Ka/Kb 與解離百分率、多元酸物種分布、鹽類水解、結構趨勢與路易斯酸鹼。',
+    status: 'available',
+    estimatedMinutes: 65,
+    interactiveCount: 9
   },
   {
     number: 17,
     part: 'Part IV: 反應動力學、平衡與熱力學 (Kinetics, Equilibrium & Thermodynamics)',
     titleZh: '水溶液平衡的進階主題',
     titleEn: 'Additional Aspects of Aqueous Equilibria',
-    description: '互動模擬同離子效應、緩衝溶液與亨德森–哈塞爾巴赫方程式、強弱酸鹼滴定曲線與指示劑選擇，以及難溶鹽 Ksp 與選擇性沉澱。',
-    status: 'coming-soon'
+    description: '互動模擬同離子效應、緩衝溶液與亨德森–哈塞爾巴赫方程式、強弱酸鹼滴定曲線與指示劑選擇，以及難溶鹽 Ksp、錯離子與選擇性沉澱。',
+    status: 'available',
+    estimatedMinutes: 65,
+    interactiveCount: 9
   },
   {
     number: 18,
