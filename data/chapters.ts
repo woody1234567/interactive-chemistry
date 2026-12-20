@@ -146,7 +146,9 @@ export const CHAPTERS: ChapterMeta[] = [
     titleZh: '化學動力學',
     titleEn: 'Chemical Kinetics',
     description: '透過反應速率定律、零/一/二級積分速率與半衰期、碰撞理論與阿瑞尼斯活化能、反應機構與催化劑，掌握反應快慢關鍵。',
-    status: 'coming-soon'
+    status: 'available',
+    estimatedMinutes: 65,
+    interactiveCount: 9
   },
   {
     number: 15,
