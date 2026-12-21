@@ -186,7 +186,9 @@ export const CHAPTERS: ChapterMeta[] = [
     titleZh: '環境化學',
     titleEn: 'Chemistry of the Environment',
     description: '從大氣層光化學反應、臭氧層破洞、酸雨與溫室氣體，到全球水循環、溶氧與淨水技術，以及綠色化學 12 原則實踐。',
-    status: 'coming-soon'
+    status: 'available',
+    estimatedMinutes: 65,
+    interactiveCount: 9
   },
   {
     number: 19,
