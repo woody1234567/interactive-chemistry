@@ -195,8 +195,10 @@ export const CHAPTERS: ChapterMeta[] = [
     part: 'Part IV: 反應動力學、平衡與熱力學 (Kinetics, Equilibrium & Thermodynamics)',
     titleZh: '化學熱力學',
     titleEn: 'Chemical Thermodynamics',
-    description: '解析自發過程、波茲曼微觀狀態與熵（ΔS）、熱力學第二與第三定律、吉布斯自由能（ΔG = ΔH − TΔS）與平衡常數 K 的連結。',
-    status: 'coming-soon'
+    description: '解析自發過程與可逆路徑、熵（ΔS）與熱力學第二與第三定律、波茲曼微觀狀態、吉布斯自由能（ΔG = ΔH − TΔS）、溫度轉折、非標準條件與平衡常數 K 以及偶合反應。',
+    status: 'available',
+    estimatedMinutes: 65,
+    interactiveCount: 9
   },
   {
     number: 20,
