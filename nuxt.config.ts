@@ -8,6 +8,15 @@ import { CH07_CONCEPT_MAP } from './data/chapterConcepts/ch07'
 import { CH08_CONCEPT_MAP } from './data/chapterConcepts/ch08'
 import { CH09_CONCEPT_MAP } from './data/chapterConcepts/ch09'
 import { CH10_CONCEPT_MAP } from './data/chapterConcepts/ch10'
+import { CH11_CONCEPT_MAP } from './data/chapterConcepts/ch11'
+import { CH12_CONCEPT_MAP } from './data/chapterConcepts/ch12'
+import { CH13_CONCEPT_MAP } from './data/chapterConcepts/ch13'
+import { CH14_CONCEPT_MAP } from './data/chapterConcepts/ch14'
+import { CH15_CONCEPT_MAP } from './data/chapterConcepts/ch15'
+import { CH16_CONCEPT_MAP } from './data/chapterConcepts/ch16'
+import { CH17_CONCEPT_MAP } from './data/chapterConcepts/ch17'
+import { CH18_CONCEPT_MAP } from './data/chapterConcepts/ch18'
+import { CH19_CONCEPT_MAP } from './data/chapterConcepts/ch19'
 
 const refactoredConceptMaps = [
   CH01_CONCEPT_MAP,
@@ -19,7 +28,16 @@ const refactoredConceptMaps = [
   CH07_CONCEPT_MAP,
   CH08_CONCEPT_MAP,
   CH09_CONCEPT_MAP,
-  CH10_CONCEPT_MAP
+  CH10_CONCEPT_MAP,
+  CH11_CONCEPT_MAP,
+  CH12_CONCEPT_MAP,
+  CH13_CONCEPT_MAP,
+  CH14_CONCEPT_MAP,
+  CH15_CONCEPT_MAP,
+  CH16_CONCEPT_MAP,
+  CH17_CONCEPT_MAP,
+  CH18_CONCEPT_MAP,
+  CH19_CONCEPT_MAP
 ]
 
 const refactoredPrerenderRoutes = refactoredConceptMaps.flatMap((map) => [
@@ -73,16 +91,7 @@ export default defineNuxtConfig({
     prerender: {
       routes: [
         '/',
-        ...refactoredPrerenderRoutes,
-        '/chapters/11',
-        '/chapters/12',
-        '/chapters/13',
-        '/chapters/14',
-        '/chapters/15',
-        '/chapters/16',
-        '/chapters/17',
-        '/chapters/18',
-        '/chapters/19'
+        ...refactoredPrerenderRoutes
       ]
     },
     rollupConfig: {

@@ -129,7 +129,8 @@ export const CHAPTERS: ChapterMeta[] = [
     description: '比較分散力、偶極–偶極力、氫鍵與離子–偶極力，並探討黏度、表面張力、毛細現象、加熱曲線、蒸氣壓、相圖（H₂O、CO₂ 與 CH₄）與液晶原理。',
     status: 'available',
     estimatedMinutes: 60,
-    interactiveCount: 8
+    interactiveCount: 8,
+    totalProgressUnits: 17
   },
   {
     number: 12,
@@ -139,7 +140,8 @@ export const CHAPTERS: ChapterMeta[] = [
     description: '探索晶胞與晶格堆積、金屬能帶與半導體摻雜（p/n 型）、離子晶體、共價網狀固體、高分子聚合物與奈米材料。',
     status: 'available',
     estimatedMinutes: 60,
-    interactiveCount: 9
+    interactiveCount: 9,
+    totalProgressUnits: 19
   },
   {
     number: 13,
@@ -149,7 +151,8 @@ export const CHAPTERS: ChapterMeta[] = [
     description: '理解溶解熱力學、亨利定律與溶解度曲線、多種濃度換算，以及蒸氣壓下降、沸點上升、凝固點下降與滲透壓等依數性質與膠體世界。',
     status: 'available',
     estimatedMinutes: 65,
-    interactiveCount: 9
+    interactiveCount: 9,
+    totalProgressUnits: 19
   },
   {
     number: 14,
@@ -159,7 +162,8 @@ export const CHAPTERS: ChapterMeta[] = [
     description: '透過反應速率定律、零/一/二級積分速率與半衰期、碰撞理論與阿瑞尼斯活化能、反應機構與催化劑，掌握反應快慢關鍵。',
     status: 'available',
     estimatedMinutes: 65,
-    interactiveCount: 9
+    interactiveCount: 9,
+    totalProgressUnits: 19
   },
   {
     number: 15,
@@ -169,7 +173,8 @@ export const CHAPTERS: ChapterMeta[] = [
     description: '動態模擬 Kc 與 Kp 平衡常數、K 的數量級與方程式變換、異相平衡、反應商 Q 與進行方向預測、ICE 表二次求解、勒沙特列原理與哈伯法／汽車觸媒工程權衡。',
     status: 'available',
     estimatedMinutes: 65,
-    interactiveCount: 9
+    interactiveCount: 9,
+    totalProgressUnits: 19
   },
   {
     number: 16,
@@ -179,7 +184,8 @@ export const CHAPTERS: ChapterMeta[] = [
     description: '深入布忍斯特–羅瑞共軛酸鹼對、水的自解離與 pH/pOH 尺度、強弱酸鹼 Ka/Kb 與解離百分率、多元酸物種分布、鹽類水解、結構趨勢與路易斯酸鹼。',
     status: 'available',
     estimatedMinutes: 65,
-    interactiveCount: 9
+    interactiveCount: 9,
+    totalProgressUnits: 19
   },
   {
     number: 17,
@@ -189,7 +195,8 @@ export const CHAPTERS: ChapterMeta[] = [
     description: '互動模擬同離子效應、緩衝溶液與亨德森–哈塞爾巴赫方程式、強弱酸鹼滴定曲線與指示劑選擇，以及難溶鹽 Ksp、錯離子與選擇性沉澱。',
     status: 'available',
     estimatedMinutes: 65,
-    interactiveCount: 9
+    interactiveCount: 9,
+    totalProgressUnits: 19
   },
   {
     number: 18,
@@ -199,7 +206,8 @@ export const CHAPTERS: ChapterMeta[] = [
     description: '從大氣層光化學反應、臭氧層破洞、酸雨與溫室氣體，到全球水循環、溶氧與淨水技術，以及綠色化學 12 原則實踐。',
     status: 'available',
     estimatedMinutes: 65,
-    interactiveCount: 9
+    interactiveCount: 9,
+    totalProgressUnits: 19
   },
   {
     number: 19,
@@ -209,7 +217,8 @@ export const CHAPTERS: ChapterMeta[] = [
     description: '解析自發過程與可逆路徑、熵（ΔS）與熱力學第二與第三定律、波茲曼微觀狀態、吉布斯自由能（ΔG = ΔH − TΔS）、溫度轉折、非標準條件與平衡常數 K 以及偶合反應。',
     status: 'available',
     estimatedMinutes: 65,
-    interactiveCount: 9
+    interactiveCount: 9,
+    totalProgressUnits: 19
   },
   {
     number: 20,
