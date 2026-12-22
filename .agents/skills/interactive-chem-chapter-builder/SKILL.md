@@ -1,117 +1,154 @@
 ---
 name: interactive-chem-chapter-builder
 description: >-
-  Converts a chapter PDF from "Textbook By chapters/" into an interactive,
-  responsive (mobile-first) Nuxt 3 + Nuxt UI teaching module (with Traditional
-  Chinese UI + English chemistry terms, SVG molecular/reaction/curve simulations,
-  flashcards, quizzes, unit tests, and localStorage progress). Pauses after
-  textbook analysis for user approval of the interactive design before writing
-  code. Use when the user asks to convert, build, or add a new chemistry
+  Converts a chapter PDF from "Textbook By chapters/" directly into this
+  repository's quick-review multi-page interactive Nuxt 3 + Nuxt UI v3 chemistry
+  site: a chapter Table of Contents directory (/chapters/<N>), standalone
+  two-page concept modules (Page 1: interactive chemistry lab/SVG simulation;
+  Page 2: 3 MCQs + flashcards + application problems), and a comprehensive
+  chapter review page (/chapters/<N>/review with 10 cross-concept MCQs), with
+  Traditional Chinese UI + English chemistry terms, mobile-first layout, dark
+  mode, Vitest tests, and localStorage progress. Pauses after textbook analysis
+  for user approval of the concept breakdown and interactive design before
+  writing code. Use when the user asks to convert, build, or add a chemistry
   textbook chapter to this interactive chemistry site.
 ---
 
-# Interactive Chem Chapter Builder
+# Interactive Chem Chapter Builder (Quick-Review Multi-Page Layout)
 
 ## Overview
 
-End-to-end workflow for transforming any chapter PDF in `Textbook By chapters/` into a complete, tested, responsive (mobile-first), static-prerendered interactive **Nuxt 3 + Nuxt UI v3 + Tailwind CSS v4** chemistry learning module in this repository.
+End-to-end workflow for transforming any chapter PDF in `Textbook By chapters/` directly into a complete, tested, responsive (mobile-first), dark-mode-ready, static-prerendered **Nuxt 3 + Nuxt UI v3 + Tailwind CSS v4** interactive chemistry chapter using this repository's **quick-review multi-page architecture**:
+
+1. **Chapter Directory (TOC)**: `/chapters/<N>` (`pages/chapters/<N>/index.vue`) using `<ChapterTocShell>`
+2. **Standalone Two-Page Concept Modules** using `<ConceptPageShell>`:
+   - **Page 1 — Interactive Lesson / Lab**: `/chapters/<N>/<slug>` (`pages/chapters/<N>/[concept]/index.vue`) with a focused interactive chemistry lab/SVG simulator
+   - **Page 2 — Concept Practice**: `/chapters/<N>/<slug>/practice` (`pages/chapters/<N>/[concept]/practice.vue`) with **3 multiple-choice questions**, matching flashcards, and calculation/experimental-design problem(s)
+3. **Comprehensive Chapter Review**: `/chapters/<N>/review` (`pages/chapters/<N>/review.vue`) with a **10-question cross-concept mixed quiz**, all chapter flashcards, all application problems, and quick-jump concept status chips.
 
 > [!IMPORTANT]
 > **Self-Contained Beginner-First Principle (Zero-Textbook-Prerequisite & No Textbook References in UI)**:
-> Always design every chapter for a **complete beginner who has NEVER heard of or read the textbook**. The site is a standalone interactive general chemistry course, NOT a companion workbook. Every section and interactive lab must introduce its own background story, everyday phenomenon, real-world dilemma, and core definitions directly on the page before asking the learner to manipulate sliders, molecular models, charts, or quizzes. **Do NOT expose textbook section codes (`1.2`, `3.5`), figure/table numbers (`Figure 1.4`, `Table 1.2`), page numbers, or textbook/author citations (`Brown`, `LeMay`, `Chemistry: The Central Science`) in the rendered UI**—present everything naturally as self-contained chemistry topics.
+> Always design every chapter for a **complete beginner who has NEVER heard of or read the textbook**. The site is a standalone interactive general chemistry course, NOT a companion workbook. Every concept lab must introduce its own background story, everyday phenomenon, real-world dilemma, and core definitions directly on the page before asking the learner to manipulate sliders, molecular models, charts, or quizzes. **Do NOT expose textbook section codes (`1.2`, `3.5`), figure/table numbers (`Figure 1.4`, `Table 1.2`), page numbers, or textbook/author citations (`Brown`, `LeMay`, `Chemistry: The Central Science`) in the rendered UI**—present everything naturally as self-contained chemistry topics.
 
-See [Chapter Architecture & Conventions](./references/chapter-architecture.md) for exact file paths, narrative callout patterns, Nuxt UI component mapping, semantic color tokens, `<ChapterPageShell>` and `<ChapterAssessment>` usage, `useLearningProgress` integration, and canonical reference patterns.
+See [Chapter Architecture & Conventions](./references/chapter-architecture.md) for exact file paths, route templates, `ChapterConceptMap` schema, narrative callout patterns, Nuxt UI v3 component mapping, semantic color tokens, dark mode / SVG rules, and `useLearningProgress` integration.
 
 ## Dependencies
 
 - No external skills or APIs required.
 - Uses built-in file reading/editing tools (`read_file`, `write_file`, `edit_file`) and `run_command` with **`pnpm`** (never `npm` or `npx`).
-- If you need to check exact Nuxt UI v3 component props/slots, consult the installed `@nuxt/ui` v3 API (or the `nuxt-ui` MCP server if available; note this repo uses `@nuxt/ui@^3` on Nuxt 3).
+- This repo runs `@nuxt/ui@^3` on Nuxt 3 with Tailwind CSS v4. Consult installed `@nuxt/ui` v3 APIs if checking exact props/slots.
 
 ## Quick Start
 
-When the user asks, for example: *"幫我把 Chapter 1 轉成互動式教學"* or *"Convert Chapter 5 into an interactive chapter"*:
+When the user asks, for example: *"幫我把 Chapter 20 轉成互動式教學"* or *"Build Chapter 21 from the textbook PDF"*:
 
 1. Read `Textbook By chapters/chapter <N>.pdf`.
-2. Present the structured interactive design proposal and **wait for user confirmation**.
-3. Implement chemistry math/logic + Vitest tests, Nuxt UI + SVG interactive components, typed assessment data (`data/assessments/ch<NN>.ts`), chapter page using `<ChapterPageShell>` + `<ChapterAssessment>`, and route registration.
-4. Verify with `pnpm test`, `pnpm typecheck`, and `pnpm generate`.
+2. Present the structured **concept breakdown & interactive design proposal** and **wait for user confirmation**.
+3. Implement chemistry math/logic + Vitest tests (`utils/ch<NN>Chem.ts`, `tests/ch<NN>Chem.test.ts`), chapter concept manifest + integrity tests (`data/chapterConcepts/ch<NN>.ts`, `tests/ch<NN>Concepts.test.ts`), interactive concept components (`components/chapters/ch<NN>/concepts/*.vue`), the 4 chapter route files (`pages/chapters/<N>/*`), and registration in `data/chapters.ts` + `nuxt.config.ts`.
+4. Verify with `pnpm test`, `pnpm typecheck`, and `pnpm generate`, then commit locally.
 
 ## Workflow
 
-### 1. Inspect Textbook PDF
+### Step 1. Inspect Textbook PDF
 
 - Locate `Textbook By chapters/chapter <N>.pdf` (if not found, list `Textbook By chapters/` to confirm the exact filename and report if missing).
 - Read the PDF thoroughly and extract:
   - Chapter number, Part, English title, and Traditional Chinese title.
   - Opening phenomenon / real-world hook.
-  - All major sections (`N.1`, `N.2`, ...) and key Figures / Tables.
+  - All major sections and key Figures / Tables.
   - Quantitative formulas, constants, SI units, significant figures, chemical equations, and edge cases.
   - In-chapter **Go Figure**, **Sample Exercises & Practice Exercises**, **Self-Assessment Exercises**, **A Closer Look**, **Chemistry Put to Work**, **Chemistry and Life**, and **Strategies for Success** boxes.
   - End-of-chapter **Chapter Summary and Key Terms**, **Learning Outcomes**, **Key Equations**, **Visualizing Concepts**, **Exercises**, **Integrative Exercises**, and **Design an Experiment** problems.
 
-### 2. Propose Interactive Design & PAUSE (Mandatory Gate)
+### Step 2. Propose Concept Breakdown & Interactive Design & PAUSE (Mandatory Gate)
 
 > [!IMPORTANT]
-> **NEVER write code or modify project files before the user confirms the interactive design proposal.**
+> **NEVER write code or modify project files before the user confirms the proposal.**
 
 Present a concise, structured proposal in Traditional Chinese covering:
-- Proposed sections, including the **self-contained background story / everyday phenomenon hook（背景故事／情境導引）** that will open each section so a reader who has never opened the textbook can immediately grasp the motivation and chemical question.
-- How each textbook Figure/Table/Sample Exercise/concept becomes an interactive widget:
-  - **Quantitative / Physical Chemistry**: sliders + dynamic SVG plots (e.g., heating curves, Maxwell-Boltzmann speed distributions, pH titration curves, kinetics concentration-time curves, enthalpy/activation-energy diagrams, gas law piston/P-V-T simulators).
-  - **Stoichiometry & Calculations**: step-by-step dimensional analysis builders, significant-figure checkers, limiting-reactant particle-box visualizers (Before/After reaction), ICE-table equilibrium calculators.
-  - **Molecular / Structural / Descriptive Chemistry**: interactive SVG molecular/atomic/orbital/crystal models, VSEPR geometry & polarity explorers, Lewis structure / formal charge steppers, periodic trend heatmaps, classification/reaction-type sorting challenges.
-- For **section & interactive component count**, decompose **flexibly based on the chapter's actual conceptual density**—do NOT default to a fixed count of 6. Each distinct chemical mechanism, law, or major application should get its own focused, digestible section when combining them would overcrowd a single component (short chapters might naturally have 4–5 sections; dense chapters might have 7–11+). Only group closely related mini-concepts when they genuinely belong in one learning flow.
-- List the planned utility module (`utils/ch<NN>Chem.ts`), unit test file (`tests/ch<NN>Chem.test.ts`), assessment data module (`data/assessments/ch<NN>.ts`), and interactive components (`components/chapters/ch<NN>/*.vue`), along with the rationale for how many sections were chosen.
+1. **Thematic Concept Groups**: 2–4 groups with `teal` / `amber` / `emerald` accents.
+2. **Individual Concept Modules**: ordered list with `slug` (e.g., `c1-redox-balancing`), `badge` (e.g., `20-1`), Zh/En title, the **self-contained background story / everyday phenomenon hook（背景故事／情境導引）** opening each concept, and the concrete interactive simulator/SVG/explorer planned for Page 1 so **every concept's Page 1 is genuinely interactive**:
+   - **Quantitative / Physical Chemistry**: sliders + dynamic SVG plots (heating curves, Maxwell-Boltzmann distributions, titration curves, kinetics curves, enthalpy/activation-energy diagrams, Nernst/cell-potential plots, radioactive decay curves).
+   - **Stoichiometry & Calculations**: step-by-step dimensional analysis builders, half-reaction redox balancers, limiting-reactant particle-box visualizers, ICE-table equilibrium solvers, electrolysis Faraday calculators.
+   - **Molecular / Structural / Descriptive Chemistry**: interactive SVG molecular/orbital/crystal/coordination models, VSEPR geometry & polarity explorers, Lewis structure steppers, crystal-field splitting (`Δo`) & color/spin simulators, periodic/functional-group explorers.
+   - **Flexible Concept Count**: decompose based on the chapter's actual conceptual density (typically **5–12 concepts**)—do NOT force a fixed count. Each distinct mechanism, law, or major application should get its own focused concept module when combining them would overcrowd a single page.
+3. **Assessment Plan**: per-concept flashcards (≥ 2 per concept), **exactly 3 MCQs per concept**, ≥ 1 self-contained calculation/experimental-design problem per concept, and **10 cross-concept MCQs** for `/chapters/<N>/review`.
+4. **Planned File List**: `utils/ch<NN>Chem.ts`, `tests/ch<NN>Chem.test.ts`, `data/chapterConcepts/ch<NN>.ts`, `tests/ch<NN>Concepts.test.ts`, `components/chapters/ch<NN>/concepts/*.vue`, and `pages/chapters/<N>/*`.
 
 Wait for explicit user approval or adjustments before proceeding to Step 3.
 
-### 3. Core Model Logic & Unit Tests
+### Step 3. Core Chemistry Logic & Unit Tests
 
-- Extract deterministic chemical calculations (unit conversions, significant-figure rules, molar mass/stoichiometry, limiting reactants, gas laws, thermochemistry, kinetics, equilibrium/ICE, pH/titration, Nernst potentials, SVG coordinate helpers) into pure TypeScript functions under `utils/ch<NN>Chem.ts` (zero-padded 2-digit chapter number, e.g., `ch01Chem.ts`).
+- Extract deterministic chemical calculations (unit conversions, stoichiometry, electrochemistry/Nernst/Faraday, nuclear decay/binding energy, crystal field stabilization energy, SVG coordinate helpers) into pure TypeScript functions under `utils/ch<NN>Chem.ts` (zero-padded 2-digit chapter number, e.g., `ch20Chem.ts`).
+- Use **relative imports only** inside `utils/` if importing shared types, so Vitest resolves them cleanly without Nuxt `~/` aliases.
 - Write Vitest unit tests in `tests/ch<NN>Chem.test.ts` verifying every key textbook numerical example, Sample Exercise, and boundary condition.
-- Run `pnpm test` and confirm all tests pass before building UI components.
+- Run `pnpm test` and confirm all chemistry logic tests pass before building UI components.
 
-### 4. Build Interactive Components & Chapter Page
+### Step 4. Author Chapter Concept Manifest & Integrity Tests
 
-Follow [references/chapter-architecture.md](./references/chapter-architecture.md) strictly:
+Create `data/chapterConcepts/ch<NN>.ts` exporting `CH<NN>_CONCEPT_MAP: ChapterConceptMap`:
+- **Relative imports only** (`import type { ChapterConceptMap } from './types'`), because both Vitest and `nuxt.config.ts` import this module directly without Nuxt's `~/` alias.
+- Fill `chapterNumber`, `chapterKey` (`ch<NN>`), `partLabel`, `titleZh`, `subtitleEn`, and `introStory` (concise beginner-friendly everyday chemistry framing with zero textbook page/figure/section numbers or author citations).
+- `groups`: 2–4 thematic groups with `color: 'teal' | 'amber' | 'emerald'`.
+- `concepts`: ordered list of `ChapterConceptMeta`:
+  - `slug`: short kebab-case identifier (e.g., `c1-redox-balancing`, `c2-voltaic-cells`).
+  - `badge`: e.g., `20-1`, `20-2`, …
+  - `learnSectionId`: `ch<NN>-c<k>-learn`, `practiceSectionId`: `ch<NN>-c<k>-practice`.
+  - `flashcards`: ≥ 2 key chemistry terms per concept (`id`, `termZh`, `termEn`, `definition`, `example`) with clean chemical formulas (`H₂O`, `CO₂`, `SO₄²⁻`, `E°cell`) and everyday examples—no textbook page citations.
+  - `quizQuestions`: **exactly 3 MCQs per concept** with globally unique IDs within the chapter (`c1-q1`, `c1-q2`, `c1-q3`, …), 4 options (`a`–`d`), valid `correctId`, and clear Traditional Chinese explanations.
+  - `problems`: ≥ 1 self-contained calculation or experimental-design problem per concept (all required constants/data stated inline) with step-by-step `solution: string[]`.
+- `reviewSectionId`: `ch<NN>-review`.
+- `reviewQuizQuestions`: **exactly 10 cross-concept comprehensive MCQs** (`rev-q1` … `rev-q10`, distinct from all concept quiz IDs) covering the entire chapter.
+
+Create `tests/ch<NN>Concepts.test.ts` (following `tests/ch19Concepts.test.ts`) to verify:
+- Concept count, valid `groupId`s, unique slugs, ≥ 2 flashcards and ≥ 1 problem per concept, and `concepts.length * 2 + 1` unique section IDs.
+- Exactly 3 MCQs per concept, 10 review MCQs, 4 options per MCQ, valid `correctId`s, and globally unique question IDs across concepts and review.
+- `getConceptBySlug`, `getAdjacentConcepts`, `getAllChapterFlashcards`, `getAllChapterProblems`, `countAnsweredQuizQuestions`, `countCorrectQuizAnswers`, and `computeChapterConceptProgress`.
+
+### Step 5. Build Interactive Concept Lesson Components
+
+Create one focused Vue component per concept under `components/chapters/ch<NN>/concepts/*.vue`, following [references/chapter-architecture.md](./references/chapter-architecture.md) strictly:
+- **Interaction & Progress**: Emit `defineEmits<{ (e: 'complete'): void }>()` on meaningful user interaction; import all calculations/SVG helpers from `~/utils/ch<NN>Chem`.
 - **Self-Contained Storytelling (Beginner-First, No Textbook References in UI)**:
-  - Open each major section or lab with a concise **背景故事／情境故事** narrative box (3–5 sentences) that sets the scene, introduces an everyday phenomenon or lab scenario, and poses the core chemical question *before* showing controls or diagrams.
-  - Explain or briefly recap prerequisite concepts (e.g., mole, molarity, ΔH) inline in plain language when first used; never assume the learner read earlier chapters or any printed textbook.
-  - **No textbook mappings in user-facing UI**: Never display textbook page numbers (`pp. 46–88`), figure/table numbers (`Figure 1.4`, `Table 1.2`), textbook sub-section codes (`1.2`, `3.5a`), or companion-workbook copy (e.g., 「課本設定：…」「對應課本圖 X」「Sample Exercise 1.4」) anywhere on the page, including headers, eyebrow tags, buttons, charts, and flashcards. Use clean, beginner-friendly topic labels instead (e.g., `核心概念 · 物質分類` or `互動實驗 · 密度與單位換算`).
+  - Open each lab with a concise **背景故事／情境故事** narrative box (2–4 sentences) setting an everyday phenomenon or lab dilemma and posing the core chemical question *before* showing controls or diagrams.
+  - Explain prerequisite terms inline in plain language when first used.
+  - Never display textbook page numbers, figure/table numbers (`Figure 1.4`, `Table 1.2`), textbook sub-section codes (`1.2`), or textbook/author names anywhere in the rendered UI.
 - **Language & Chemical Notation**:
-  - Traditional Chinese (繁體中文) UI and explanations, pairing key chemistry terms with original English in parentheses, e.g., `莫耳質量（Molar Mass）`、`反應速率定律（Rate Law）`.
-  - Format chemical formulas cleanly with proper subscripts/superscripts (`<sub>`, `<sup>`, or Unicode subscripts `H₂O`, `CO₂`, `SO₄²⁻`) and clear reaction arrows (`→`, `⇌`).
-- **Nuxt UI + Tailwind CSS v4 + SVG Diagrams**:
-  - Prefer Nuxt UI components (`UButton`, `UBadge`, `USlider`, `UTabs`, `UAccordion`, `UAlert`, `UTooltip`, `UProgress`, `UIcon`) for controls, callouts, navigation, and assessment widgets.
-  - Use `i-lucide-*` icon names via `<UIcon>` or Nuxt UI component `icon` props (resolved locally via `@iconify-json/lucide`).
-  - Keep custom interactive SVG diagrams (`viewBox`, crisp labels, dynamic markers, reset-to-defaults `UButton`) for molecular models, reaction vessels, phase/energy/titration graphs, and apparatus diagrams.
-- **Responsive Design (響應式設計 · Mobile-First)**:
-  - Every generated page, interactive lab, SVG chart, table, flashcard grid, and quiz must be **mobile-first responsive** across phones (`375px`), tablets (`768px`), and desktops (`1280px+`) with **zero unintended horizontal page overflow**.
-  - Use mobile-friendly outer section padding (`p-4 sm:p-6` or `p-4 sm:p-6 lg:p-8` — never bare `p-6 sm:p-8`) and stack section headers with action buttons via `flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3`.
-  - Stack multi-column lab layouts vertically on small screens (`grid-cols-1 lg:grid-cols-2` or `grid-cols-1 lg:grid-cols-12`) and never use unprefixed `grid-cols-3` or higher (use `grid-cols-1 sm:grid-cols-3` or `grid-cols-1 sm:grid-cols-2 lg:grid-cols-3`). Reserve unprefixed `grid-cols-2` strictly for compact numeric KPI pairs.
-  - Add `min-w-0` on flex/grid children that hold charts, tables, or long text; wrap every data table in `<div class="w-full overflow-x-auto">`; and use `flex flex-wrap gap-2` for preset/scenario button groups so touch targets never clip on mobile.
-  - Keep `<UTabs>` labels concise (global `app.config.ts` makes tab lists horizontally scrollable on narrow screens so labels never truncate into unreadable fragments).
-  - Ensure SVG `viewBox` aspect ratios and label font sizes remain legible on `375px` viewports (`w-full h-auto max-w-full select-none`, SVG text `>= 10px` and preferably `11px`–`12px`, never `text-[8px]`/`text-[9px]`), avoid hardcoded pixel widths on containers, and constrain mini-SVGs when stacked (`max-w-[240px] mx-auto md:max-w-none`).
-- **Dark Mode Support (深色模式相容)**:
-  - Pair all light-mode surface, border, and text utilities with `dark:` variants using warm `stone` neutrals (`bg-white dark:bg-stone-900`, `bg-stone-50 dark:bg-stone-800/60`, `border-stone-200 dark:border-stone-800`, `text-slate-900 dark:text-stone-100`, `text-slate-600 dark:text-stone-400`) and low-opacity dark callout fills (`bg-teal-50/50 dark:bg-teal-950/35`, `border-teal-200 dark:border-teal-800/70`, `text-teal-800 dark:text-teal-300`).
-  - Preserve `hover:`/`focus:` prefixes on dark variants (e.g., `hover:bg-stone-100 dark:hover:bg-stone-800`).
-  - In `<svg>` diagrams, use the global CSS variables defined in `assets/css/main.css` (`var(--chem-svg-axis)`, `var(--chem-svg-grid)`, `var(--chem-svg-grid-slate)`, `var(--chem-svg-muted)`, `var(--chem-svg-point-stroke)`, `var(--chem-svg-area-teal)`, etc.) instead of hardcoded light-only hex colors, and pair `fill-slate-*` classes with `dark:fill-stone-*`.
-- **Components**: Place section components under `components/chapters/ch<NN>/`, each emitting `@complete` when the learner interacts with it.
-- **Assessment Module (Shared `<ChapterAssessment>` + Typed Data)**: Always author a typed data module at `data/assessments/ch<NN>.ts` conforming to `ChapterAssessmentData` (`data/assessments/types.ts`) and render it with the shared `<ChapterAssessment>` component (do **NOT** create a per-chapter `Chapter<N>Assessment.vue` component):
-  1. **Key Concepts Flashcards** (`flashcards`): click-to-flip cards (`id`, `termZh`, `termEn`, `definition`, `example`) with clear beginner-friendly definitions and everyday chemical examples — do not show textbook page numbers.
-  2. **Quick Check Multiple Choice** (`quizQuestions`): self-contained review questions (`id`, `question`, `options`, `correctId`, `explanation`) with instant feedback, plain-language explanations, and automatic `saveQuizAnswer` persistence inside `<ChapterAssessment>` — never reference "the textbook" or "Figure X".
-  3. **Problems and Applications** (`problems`): selected representative calculation & experimental-design problems (`id`, `label`, `question`, `solution: string[]`) with all necessary constants/data stated inline and step-by-step expandable solutions.
-- **Chapter Page**: Create `pages/chapters/<N>.vue` wrapped in the shared `<ChapterPageShell>` component (which automatically provides the banner, `UProgress` bar, desktop sticky sidebar, sticky mobile/tablet chapter bar + `USlideover` drawer, reset `UToast`, and `useLearningProgress('ch<NN>')`).
+  - Traditional Chinese (繁體中文) UI and explanations, pairing key chemistry terms with English in parentheses, e.g., `標準還原電位（Standard Reduction Potential）`.
+  - Format chemical formulas cleanly with subscripts/superscripts (`<sub>`/`<sup>` or Unicode `H₂O`, `CO₂`, `Fe³⁺`, `ΔG°`) and clear reaction arrows (`→`, `⇌`).
+- **Nuxt UI v3 + SVG Diagrams**:
+  - Use Nuxt UI v3 components (`UButton`, `UBadge`, `USlider`, `UTabs`, `UAccordion`, `UAlert`, `UTooltip`, `UProgress`, `UIcon`) and local `i-lucide-*` icons.
+  - Include a **"重設預設值"** `<UButton icon="i-lucide-rotate-ccw" variant="soft" color="neutral" size="xs">` in customizable labs.
+  - Keep custom interactive SVGs responsive (`viewBox`, `w-full h-auto max-w-full select-none`, labeled axes with units, SVG text `>= 10px` and preferably `11px`–`12px`, never `text-[8px]`/`text-[9px]`).
+- **Responsive Design (Mobile-First)**:
+  - Outer section padding `p-4 sm:p-6` or `p-4 sm:p-6 lg:p-8` (never bare `p-6 sm:p-8`); stack header + action button with `flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3`.
+  - Stack multi-column labs vertically on small screens (`grid-cols-1 lg:grid-cols-2` or `grid-cols-1 lg:grid-cols-12`); never use unprefixed `grid-cols-3` or higher; reserve unprefixed `grid-cols-2` strictly for compact numeric KPI pairs.
+  - Add `min-w-0` on flex/grid children holding charts/tables/long text; wrap every `<table>` in `<div class="w-full overflow-x-auto">`; wrap button groups in `flex flex-wrap gap-2`; avoid hardcoded pixel widths (`w-[...px]`).
+- **Dark Mode Support**:
+  - Pair all light-mode surfaces, borders, and text with `dark:` warm `stone` tokens (`bg-white dark:bg-stone-900`, `border-stone-200 dark:border-stone-800`, `text-slate-900 dark:text-stone-100`, `text-slate-600 dark:text-stone-400`) and low-opacity dark callout fills (`dark:bg-teal-950/35`, `dark:bg-amber-950/30`).
+  - Use `var(--chem-svg-*)` CSS variables from `assets/css/main.css` in SVGs instead of hardcoded light-only hex colors, and pair `fill-slate-*` with `dark:fill-stone-*`.
 
-### 5. Register Chapter & Prerender Route
+### Step 6. Create the 4 Chapter Route Files
 
-- Update `data/chapters.ts`: set Chapter `<N>` to `status: 'available'` (adding or updating the entry) with `estimatedMinutes` and `interactiveCount` matching the **actual** number of interactive section components built for that chapter (do not copy `6` by default).
-- Update `nuxt.config.ts`: add `'/chapters/<N>'` to `nitro.prerender.routes`.
+> [!CAUTION]
+> If a legacy `pages/chapters/<N>.vue` file exists, **MUST delete it** when creating `pages/chapters/<N>/index.vue` (keeping both breaks Nuxt child routing).
 
-### 6. Automated Verification (Strict Gate)
+Create these 4 files under `pages/chapters/<N>/` (following `pages/chapters/19/*` as the canonical template):
+1. `pages/chapters/<N>/index.vue` — renders `<ChapterTocShell :concept-map="CH<NN>_CONCEPT_MAP" />`.
+2. `pages/chapters/<N>/[concept]/index.vue` — maps each `slug` to its concept lesson component, wraps in `<ConceptPageShell :concept-map="CH<NN>_CONCEPT_MAP" :concept="concept" page="learn">`, throws 404 via `createError` for unknown slugs, and renders the Quick Completion Bar (`標記教學已完成`).
+3. `pages/chapters/<N>/[concept]/practice.vue` — wraps in `<ConceptPageShell ... page="practice">` with `<AssessmentQuickCheckQuiz>` (marks `practiceSectionId` complete on finishing all 3 questions), `<AssessmentFlashcardDeck>`, and `<AssessmentProblemsAccordion>`.
+4. `pages/chapters/<N>/review.vue` — renders the chapter review banner, quick-jump concept status strip, `<AssessmentQuickCheckQuiz>` with `reviewQuizQuestions` (marks `reviewSectionId` complete), `<AssessmentFlashcardDeck>` with `getAllChapterFlashcards`, `<AssessmentProblemsAccordion>` with `getAllChapterProblems`, and bottom navigation back to `/chapters/<N>` and forward to `/chapters/<N+1>` (if available) or `/`.
 
-Run all three verification commands using `pnpm`:
+### Step 7. Register Chapter & Prerender Routes
+
+1. **`data/chapters.ts`**:
+   - Update Chapter `<N>`: set `status: 'available'`, refine `description` if needed, set `estimatedMinutes` appropriately, set `interactiveCount` to `CH<NN>_CONCEPT_MAP.concepts.length`, and set `totalProgressUnits` to `CH<NN>_CONCEPT_MAP.concepts.length * 2 + 1`.
+2. **`nuxt.config.ts`**:
+   - Import `CH<NN>_CONCEPT_MAP` from `./data/chapterConcepts/ch<NN>` and append it to `refactoredConceptMaps` (which automatically adds `/chapters/<N>`, every `/chapters/<N>/<slug>`, `/chapters/<N>/<slug>/practice`, and `/chapters/<N>/review` to `nitro.prerender.routes`).
+
+### Step 8. Automated Verification & Local Commit (Strict Gate)
+
+Run all three verification commands using **`pnpm`** (never `npm` or `npx`):
 
 ```powershell
 pnpm test
@@ -119,22 +156,22 @@ pnpm typecheck
 pnpm generate
 ```
 
-- All existing and new Vitest tests must pass.
+- All existing and new Vitest tests (`ch<NN>Chem.test.ts`, `ch<NN>Concepts.test.ts`, etc.) must pass.
 - `pnpm typecheck` must exit with code 0.
-- `pnpm generate` must prerender `/` and `/chapters/<N>` cleanly.
+- `pnpm generate` must prerender `/`, `/chapters/<N>`, all concept learn/practice routes, and `/chapters/<N>/review` cleanly.
   - **Windows Sandbox Note**: If `pnpm generate` fails with a transient `EPERM: operation not permitted, mkdir ...`, retry the exact command up to twice before treating it as a real error.
-- **Mobile Responsive Self-Check**: Verify all new components under `components/chapters/ch<NN>/` have no unprefixed `grid-cols-3+`, no fixed pixel widths (`w-[...px]`/`min-w-[...px]`), no unwrapped `<table>` elements, no `< 10px` SVG text (`text-[8px]`/`text-[9px]`), and use `p-4 sm:p-6` section padding.
-- Only declare the chapter complete after all checks succeed.
+- **Mobile & Dark-Mode Self-Check**: Verify all new components under `components/chapters/ch<NN>/concepts/` have no unprefixed `grid-cols-3+`, no fixed pixel widths (`w-[...px]`), no unwrapped `<table>` elements, no `< 10px` SVG text (`text-[8px]`/`text-[9px]`), proper `p-4 sm:p-6` padding, and `dark:` / `var(--chem-svg-*)` dark-mode coverage.
+- Only after all checks succeed, stage only the chapter's related files (never `Textbook By chapters/`) and create a local `git commit` using Conventional Commits (e.g., `feat(ch<NN>): add Chapter <N> interactive quick-review module`). Do **not** run `git push` unless explicitly requested.
 
-## Common Mistakes
+## Common Pitfalls to Avoid
 
-1. **Skipping the Step 2 confirmation gate**: Always pause after analyzing the PDF so the user can steer which interactive labs are built.
+1. **Skipping the Step 2 confirmation gate**: Always pause after analyzing the PDF so the user can approve or adjust the concept breakdown and interactive labs before any code is written.
 2. **Using `npm` or `npx` instead of `pnpm`**: Always use `pnpm` for all commands in this repository.
-3. **Duplicating chapter chrome or assessment UI instead of using shared components**: Always wrap `pages/chapters/<N>.vue` in `<ChapterPageShell>` and render chapter review/quiz/problems via `<ChapterAssessment>` backed by `data/assessments/ch<NN>.ts` (never create a new `Chapter<N>Assessment.vue`).
-4. **Forgetting `nuxt.config.ts` prerender routes or `data/chapters.ts`**: Leaving either out means the home page still shows the chapter as locked or static SSG misses the new route.
-5. **Hardcoding numbers in Vue templates instead of tested utilities**: Always keep chemistry formulas and numerical examples in `utils/ch<NN>Chem.ts` with Vitest coverage so SVG diagrams and summary tables never drift out of sync.
-6. **Using Nuxt UI v4-only components on Nuxt 3**: This repo runs `@nuxt/ui@^3` on Nuxt 3 (Tailwind CSS v4). Stick to standard Nuxt UI v3 components (`UButton`, `UBadge`, `UCard`, `USlider`, `UTabs`, `UAccordion`, `UAlert`, `UTooltip`, `UModal`, `USlideover`, `UDropdownMenu`, `UProgress`, `UIcon`, `UInput`, `USelect`, `UTable`).
-7. **Assuming the learner has read the textbook or exposing textbook mappings**: Never jump straight into formulas or「課本範例」without a self-contained background story, and never display textbook page numbers, figure/table numbers (`Figure 1.4`, `Table 1.2`), section codes (`1.2`), or textbook/author names in the rendered UI.
-8. **Desktop-only layouts that break on mobile**: Never use unprefixed `grid-cols-3+` (or `grid-cols-2` for wide cards), bare `p-6 sm:p-8` section padding, fixed pixel widths (e.g., `w-[500px]`), `< 10px` SVG labels, or unwrapped wide tables/button bars that cause horizontal overflow or unreadable text on `375px` mobile screens.
-9. **Forcing a fixed section/component count (e.g., always 6)**: Do not cram unrelated concepts into one component or pad a short chapter just to match previous chapters. Let the chapter's actual concepts determine how many sections are built, and set `interactiveCount` to match.
-10. **Writing light-mode-only cards or hardcoded SVG axes/grids**: Never leave bare `bg-white`, `text-slate-900`, `border-stone-200`, or hardcoded `#334155` / `#e2e8f0` / `#ffffff` SVG attributes without `dark:` variants or `var(--chem-svg-*)` tokens.
+3. **Using `~/` alias inside `data/chapterConcepts/*` or `utils/*`**: Vitest and `nuxt.config.ts` do not resolve Nuxt's `~/` alias in plain data/utility modules—always use relative imports (`./types`, `../assessments/types`).
+4. **Forgetting `totalProgressUnits` in `data/chapters.ts` or `refactoredConceptMaps` in `nuxt.config.ts`**: Leaving out `totalProgressUnits` breaks home-page progress math (`concepts.length * 2 + 1`); leaving out `nuxt.config.ts` causes `pnpm generate` to skip dynamic `[concept]` routes.
+5. **Reusing quiz question IDs across concept practice and comprehensive review**: Keep concept IDs (`c<k>-q1..3`) distinct from review IDs (`rev-q1..10`) so `useLearningProgress` stores answers independently.
+6. **Hardcoding numbers in Vue templates instead of tested utilities**: Always keep chemistry formulas and numerical examples in `utils/ch<NN>Chem.ts` with Vitest coverage so SVG diagrams and summary tables never drift out of sync.
+7. **Assuming the learner has read the textbook or exposing textbook mappings**: Never jump straight into formulas without a self-contained background story, and never display textbook page numbers, figure/table numbers (`Figure 1.4`, `Table 1.2`), section codes (`1.2`), or textbook/author names in the rendered UI.
+8. **Using Nuxt UI v4-only APIs or non-chemistry CSS tokens**: Stick to `@nuxt/ui@^3` components, `teal`/`amber`/`emerald` group accents, and `var(--chem-svg-*)` SVG tokens.
+9. **Desktop-only layouts or light-mode-only styling**: Never use unprefixed `grid-cols-3+`, bare `p-6 sm:p-8`, fixed pixel widths, `< 10px` SVG labels, unwrapped tables, or bare `bg-white`/`text-slate-900`/hardcoded SVG hex colors without `dark:` variants and `var(--chem-svg-*)`.
+10. **Building an intermediate monolithic `pages/chapters/<N>.vue`**: Always generate directly into the 4-file quick-review structure under `pages/chapters/<N>/`. If a legacy `pages/chapters/<N>.vue` exists, delete it.
