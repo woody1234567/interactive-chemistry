@@ -1,13 +1,35 @@
 import { CH01_CONCEPT_MAP } from './data/chapterConcepts/ch01'
+import { CH02_CONCEPT_MAP } from './data/chapterConcepts/ch02'
+import { CH03_CONCEPT_MAP } from './data/chapterConcepts/ch03'
+import { CH04_CONCEPT_MAP } from './data/chapterConcepts/ch04'
+import { CH05_CONCEPT_MAP } from './data/chapterConcepts/ch05'
+import { CH06_CONCEPT_MAP } from './data/chapterConcepts/ch06'
+import { CH07_CONCEPT_MAP } from './data/chapterConcepts/ch07'
+import { CH08_CONCEPT_MAP } from './data/chapterConcepts/ch08'
+import { CH09_CONCEPT_MAP } from './data/chapterConcepts/ch09'
+import { CH10_CONCEPT_MAP } from './data/chapterConcepts/ch10'
 
-const ch01PrerenderRoutes = [
-  '/chapters/1',
-  ...CH01_CONCEPT_MAP.concepts.flatMap((c) => [
-    `/chapters/1/${c.slug}`,
-    `/chapters/1/${c.slug}/practice`
-  ]),
-  '/chapters/1/review'
+const refactoredConceptMaps = [
+  CH01_CONCEPT_MAP,
+  CH02_CONCEPT_MAP,
+  CH03_CONCEPT_MAP,
+  CH04_CONCEPT_MAP,
+  CH05_CONCEPT_MAP,
+  CH06_CONCEPT_MAP,
+  CH07_CONCEPT_MAP,
+  CH08_CONCEPT_MAP,
+  CH09_CONCEPT_MAP,
+  CH10_CONCEPT_MAP
 ]
+
+const refactoredPrerenderRoutes = refactoredConceptMaps.flatMap((map) => [
+  `/chapters/${map.chapterNumber}`,
+  ...map.concepts.flatMap((c) => [
+    `/chapters/${map.chapterNumber}/${c.slug}`,
+    `/chapters/${map.chapterNumber}/${c.slug}/practice`
+  ]),
+  `/chapters/${map.chapterNumber}/review`
+])
 
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
@@ -51,16 +73,7 @@ export default defineNuxtConfig({
     prerender: {
       routes: [
         '/',
-        ...ch01PrerenderRoutes,
-        '/chapters/2',
-        '/chapters/3',
-        '/chapters/4',
-        '/chapters/5',
-        '/chapters/6',
-        '/chapters/7',
-        '/chapters/8',
-        '/chapters/9',
-        '/chapters/10',
+        ...refactoredPrerenderRoutes,
         '/chapters/11',
         '/chapters/12',
         '/chapters/13',

@@ -30,7 +30,8 @@ export const CHAPTERS: ChapterMeta[] = [
     description: '探索道耳頓原子說、原子結構發現史、同位素與平均原子量計算、週期表結構以及無機與簡單有機化合物的命名規則。',
     status: 'available',
     estimatedMinutes: 55,
-    interactiveCount: 9
+    interactiveCount: 9,
+    totalProgressUnits: 19
   },
   {
     number: 3,
@@ -40,7 +41,8 @@ export const CHAPTERS: ChapterMeta[] = [
     description: '透過平衡化學方程式、亞佛加厥數與莫耳質量換算、實驗式與分子式推導、限量試劑與產率計算，掌握化學定量核心。',
     status: 'available',
     estimatedMinutes: 50,
-    interactiveCount: 8
+    interactiveCount: 7,
+    totalProgressUnits: 15
   },
   {
     number: 4,
@@ -50,7 +52,8 @@ export const CHAPTERS: ChapterMeta[] = [
     description: '解析強弱電解質、沉澱反應與溶解度規則、酸鹼中和、氧化還原與活性序列，以及莫耳濃度、稀釋與滴定分析。',
     status: 'available',
     estimatedMinutes: 60,
-    interactiveCount: 9
+    interactiveCount: 8,
+    totalProgressUnits: 17
   },
   {
     number: 5,
@@ -60,7 +63,8 @@ export const CHAPTERS: ChapterMeta[] = [
     description: '結合熱力學第一定律、焓變與吸放熱反應、咖啡杯與彈卡計量熱實驗、黑斯定律、標準生成焓、鍵能估算與食物燃料熱值。',
     status: 'available',
     estimatedMinutes: 60,
-    interactiveCount: 9
+    interactiveCount: 9,
+    totalProgressUnits: 19
   },
   {
     number: 6,
@@ -70,7 +74,8 @@ export const CHAPTERS: ChapterMeta[] = [
     description: '從光的波動性、量子化光子、波耳模型與德布羅意物質波，進入量子數、軌域形狀、包立不相容原理與電子組態。',
     status: 'available',
     estimatedMinutes: 60,
-    interactiveCount: 9
+    interactiveCount: 9,
+    totalProgressUnits: 19
   },
   {
     number: 7,
@@ -80,7 +85,8 @@ export const CHAPTERS: ChapterMeta[] = [
     description: '透過有效核電荷（Zeff）、原子與離子半徑、游離能、電子親和力與金屬/非金屬/類金屬趨勢，解讀週期表的規律密碼。',
     status: 'available',
     estimatedMinutes: 60,
-    interactiveCount: 9
+    interactiveCount: 9,
+    totalProgressUnits: 19
   },
   {
     number: 8,
@@ -90,7 +96,8 @@ export const CHAPTERS: ChapterMeta[] = [
     description: '從三大化學鍵與路易斯點符號出發，探索離子鍵晶格能與波恩–哈伯循環、共價鍵極性與偶極矩、形式電荷、共振結構、八隅體例外與鍵能反應焓估算。',
     status: 'available',
     estimatedMinutes: 60,
-    interactiveCount: 9
+    interactiveCount: 9,
+    totalProgressUnits: 19
   },
   {
     number: 9,
@@ -100,7 +107,8 @@ export const CHAPTERS: ChapterMeta[] = [
     description: '運用 VSEPR 模型預測 3D 分子形狀與極性，並透過混成軌域（sp, sp2, sp3）、σ/π 鍵與分子軌域（MO）理論解釋成鍵。',
     status: 'available',
     estimatedMinutes: 60,
-    interactiveCount: 8
+    interactiveCount: 8,
+    totalProgressUnits: 17
   },
   {
     number: 10,
@@ -110,7 +118,8 @@ export const CHAPTERS: ChapterMeta[] = [
     description: '操作波以耳、查理與亞佛加厥定律、理想氣體方程式、道耳頓分壓定律、氣體動力論速率分布與凡得瓦真實氣體修正。',
     status: 'available',
     estimatedMinutes: 60,
-    interactiveCount: 9
+    interactiveCount: 9,
+    totalProgressUnits: 19
   },
   {
     number: 11,
