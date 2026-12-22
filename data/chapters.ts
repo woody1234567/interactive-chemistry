@@ -236,8 +236,11 @@ export const CHAPTERS: ChapterMeta[] = [
     part: 'Part V: 核化學、元素專論與生命化學 (Nuclear, Descriptive & Biological)',
     titleZh: '核化學',
     titleEn: 'Nuclear Chemistry',
-    description: '探討放射性衰變與核方程式、中子質子比穩定帶、放射性定年法與半衰期、質能互換與核束縛能，以及核分裂與核融合發電。',
-    status: 'coming-soon'
+    description: '探討放射性衰變與核方程式、中子質子比穩定帶與魔數、核蛻變與加速器、半衰期與放射性定年、輻射偵測與 PET 示蹤、質能互換與核束縛能，以及核分裂、核融合與輻射生物防護。',
+    status: 'available',
+    estimatedMinutes: 65,
+    interactiveCount: 9,
+    totalProgressUnits: 19
   },
   {
     number: 22,

@@ -18,6 +18,7 @@ import { CH17_CONCEPT_MAP } from './data/chapterConcepts/ch17'
 import { CH18_CONCEPT_MAP } from './data/chapterConcepts/ch18'
 import { CH19_CONCEPT_MAP } from './data/chapterConcepts/ch19'
 import { CH20_CONCEPT_MAP } from './data/chapterConcepts/ch20'
+import { CH21_CONCEPT_MAP } from './data/chapterConcepts/ch21'
 
 const refactoredConceptMaps = [
   CH01_CONCEPT_MAP,
@@ -39,7 +40,8 @@ const refactoredConceptMaps = [
   CH17_CONCEPT_MAP,
   CH18_CONCEPT_MAP,
   CH19_CONCEPT_MAP,
-  CH20_CONCEPT_MAP
+  CH20_CONCEPT_MAP,
+  CH21_CONCEPT_MAP
 ]
 
 const refactoredPrerenderRoutes = refactoredConceptMaps.flatMap((map) => [
