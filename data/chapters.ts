@@ -7,6 +7,7 @@ export interface ChapterMeta {
   status: 'available' | 'coming-soon'
   estimatedMinutes?: number
   interactiveCount?: number
+  totalProgressUnits?: number
 }
 
 export const CHAPTERS: ChapterMeta[] = [
@@ -18,7 +19,8 @@ export const CHAPTERS: ChapterMeta[] = [
     description: '從物質的分類、物理與化學變化、動能與位能，到 SI 單位、有效數字與因次分析，建立化學實驗與定量思維的起點。',
     status: 'available',
     estimatedMinutes: 40,
-    interactiveCount: 7
+    interactiveCount: 7,
+    totalProgressUnits: 15
   },
   {
     number: 2,

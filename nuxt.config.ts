@@ -1,3 +1,14 @@
+import { CH01_CONCEPT_MAP } from './data/chapterConcepts/ch01'
+
+const ch01PrerenderRoutes = [
+  '/chapters/1',
+  ...CH01_CONCEPT_MAP.concepts.flatMap((c) => [
+    `/chapters/1/${c.slug}`,
+    `/chapters/1/${c.slug}/practice`
+  ]),
+  '/chapters/1/review'
+]
+
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
   compatibilityDate: '2025-01-01',
@@ -38,7 +49,28 @@ export default defineNuxtConfig({
   },
   nitro: {
     prerender: {
-      routes: ['/', '/chapters/1', '/chapters/2', '/chapters/3', '/chapters/4', '/chapters/5', '/chapters/6', '/chapters/7', '/chapters/8', '/chapters/9', '/chapters/10', '/chapters/11', '/chapters/12', '/chapters/13', '/chapters/14', '/chapters/15', '/chapters/16', '/chapters/17', '/chapters/18', '/chapters/19']
+      routes: [
+        '/',
+        ...ch01PrerenderRoutes,
+        '/chapters/2',
+        '/chapters/3',
+        '/chapters/4',
+        '/chapters/5',
+        '/chapters/6',
+        '/chapters/7',
+        '/chapters/8',
+        '/chapters/9',
+        '/chapters/10',
+        '/chapters/11',
+        '/chapters/12',
+        '/chapters/13',
+        '/chapters/14',
+        '/chapters/15',
+        '/chapters/16',
+        '/chapters/17',
+        '/chapters/18',
+        '/chapters/19'
+      ]
     },
     rollupConfig: {
       plugins: [

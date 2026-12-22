@@ -160,11 +160,11 @@ function getCompletionRate(chNumber: number, totalSections = 6) {
                   {{ ch.interactiveCount ?? 6 }} 個互動實驗 · 約 {{ ch.estimatedMinutes ?? 35 }} 分鐘
                 </span>
                 <span class="font-mono font-semibold text-teal-700 dark:text-teal-300">
-                  {{ getCompletionRate(ch.number, ch.interactiveCount ?? 6) }}%
+                  {{ getCompletionRate(ch.number, ch.totalProgressUnits ?? ch.interactiveCount ?? 6) }}%
                 </span>
               </div>
               <UProgress
-                :model-value="getCompletionRate(ch.number, ch.interactiveCount ?? 6)"
+                :model-value="getCompletionRate(ch.number, ch.totalProgressUnits ?? ch.interactiveCount ?? 6)"
                 color="primary"
                 size="xs"
                 class="mb-3"
