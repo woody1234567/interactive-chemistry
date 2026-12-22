@@ -225,8 +225,11 @@ export const CHAPTERS: ChapterMeta[] = [
     part: 'Part IV: 反應動力學、平衡與熱力學 (Kinetics, Equilibrium & Thermodynamics)',
     titleZh: '電化學',
     titleEn: 'Electrochemistry',
-    description: '練習半反應法平衡氧化還原方程式、伏打電池與標準還原電位、能斯特方程式、各式電池與燃料電池、腐蝕防護與電解定量。',
-    status: 'coming-soon'
+    description: '練習半反應法平衡氧化還原方程式、伏打電池與標準還原電位、自由能與平衡常數轉換、能斯特方程式與濃差電池、各式商用電池與燃料電池、腐蝕陰極保護與電解定量。',
+    status: 'available',
+    estimatedMinutes: 65,
+    interactiveCount: 9,
+    totalProgressUnits: 19
   },
   {
     number: 21,
