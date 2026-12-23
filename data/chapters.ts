@@ -258,8 +258,11 @@ export const CHAPTERS: ChapterMeta[] = [
     part: 'Part V: 核化學、元素專論與生命化學 (Nuclear, Descriptive & Biological)',
     titleZh: '過渡金屬與配位化學',
     titleEn: 'Transition Metals and Coordination Chemistry',
-    description: '認識過渡金屬氧化態與磁性、配位錯合物與螯合效應、幾何與光學異構物，以及晶場理論（Δo）如何解釋錯合物的顏色與高低自旋。',
-    status: 'coming-soon'
+    description: '認識過渡金屬週期趨勢、鑭系收縮與五大磁性，深入維爾納配位理論、螯合效應與生物紫質、系統命名、幾何與光學異構物，以及互補色光譜、晶場分裂與電荷轉移顯色。',
+    status: 'available',
+    estimatedMinutes: 75,
+    interactiveCount: 10,
+    totalProgressUnits: 21
   },
   {
     number: 24,
