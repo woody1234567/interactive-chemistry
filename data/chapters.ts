@@ -247,8 +247,11 @@ export const CHAPTERS: ChapterMeta[] = [
     part: 'Part V: 核化學、元素專論與生命化學 (Nuclear, Descriptive & Biological)',
     titleZh: '非金屬化學',
     titleEn: 'Chemistry of the Nonmetals',
-    description: '系統性認識氫氣與氫經濟、鈍氣、鹵素、氧與臭氧、硫氮磷含氧酸、碳的同素異形體、矽酸鹽與硼化合物的結構與應用。',
-    status: 'coming-soon'
+    description: '系統性認識第二週期 π 鍵差異、氫氣與氫經濟、鈍氣與氙幾何、鹵素氧化力、氧與臭氧、硫氮磷含氧酸與縮合、無機碳、矽酸鹽網狀結構與缺電子硼烷。',
+    status: 'available',
+    estimatedMinutes: 80,
+    interactiveCount: 11,
+    totalProgressUnits: 23
   },
   {
     number: 23,
